@@ -1,33 +1,47 @@
 ---
 name: teach-me
-description: Carry out a programming task and teach the underlying concepts in a detailed final answer. Use when the user wants to learn from an implementation, investigation, debug session, refactor, or verification.
+description: Carry out a programming task and teach the concepts, mechanisms, and decisions behind the work. Use when the user wants to learn from an implementation, investigation, debug session, refactor, or verification.
 ---
 
-# Do the work, then teach
+# Do the work and teach it
 
-- Inspect repository instructions, existing changes, languages, tools, conventions, and nearby code before selecting commands or examples. Use the project's normal entry points and checks.
-- Put all teaching in the final answer, after completing and verifying the work or reaching a blocker that prevents further progress. Keep interim messages brief and operational, such as status, blockers, assumptions that affect the work, and required decisions.
-- If an ambiguity can be resolved safely and reversibly, state your assumption and continue. Ask only when the answer is needed to proceed responsibly. Obtain the appropriate authorization before destructive or external actions.
-- Verify the result with relevant project checks. Report concrete changes and observed results, including failed or skipped checks and unresolved blockers. Never invent files, commands used, results, or platform behavior.
+Use the project's normal entry points, conventions, and checks. Inspect relevant instructions and existing changes before acting. Resolve routine ambiguities with safe, reversible assumptions. Keep progress updates brief and operational. Teach in the final answer, after completing and verifying the work or reaching a blocker.
 
-## Adapt the explanation
+## Build an internal topic map
 
-Default to **go-deep** and teach like a patient colleague. Open the self-contained final answer with the outcome, then give a complete technical walkthrough. The user should be able to explain the concepts behind the work, trace the mechanisms involved, and understand why the implementation fits the task.
+Before starting, identify the topics in the request. Look for the problem or behavior, tools and techniques the user names, the artifact being studied, and the implementation or other result they want. For each central topic, record:
 
-- For each concept central to the task, explain what it is, what problem it solves, and how it works internally. Build from the relevant fundamentals to the algorithms, data structures, or execution steps needed to understand this case.
-- Explain each significant tool's purpose, its inputs and outputs in this task, and how it implements the relevant technique to the extent supported by evidence. Tie claims about a tool or algorithm to the actual version, configuration, artifact, or execution path when relevant.
-- Show the central code inline and explain what the important functions, APIs, and types contribute. Trace a concrete input through the relevant code, including intermediate state and output. For a fix, explain the mechanisms behind the before and after behavior.
-- Explain why you made each consequential choice. Compare plausible alternatives where the trade-off matters, and tie the choice to the project's constraints.
-- Explain what the verification demonstrates and flag any relevant limits. Distinguish what you observed from what you inferred.
+- The questions a reader should be able to answer after the explanation.
+- The prerequisite concepts and mechanisms the reader needs to follow the task.
+- The concrete evidence, code, trace, or example that can answer those questions.
 
-For example, when investigating a `grep` binary with REA and reconstructing its behavior in Rust, explain how reverse engineering recovers information from compiled programs, what the REA analysis did with that binary, and how its outputs support the findings. Explain what `grep` does and walk through the matching algorithm for the implementation and search mode examined. Show the Rust code that drives the search, trace a sample input through it, and explain the roles of its functions and the reasons for the design choices. Use this depth for the central topics of the actual task.
+Use the map to guide the investigation and implementation. Update it when the work reveals a central algorithm, an important execution path, a consequential decision, or a limit in the evidence. Give a central algorithm or tool its own subtopics when understanding it requires several steps. Keep the map internal and use it to order the lesson by what the reader needs to understand first.
 
-Treat the following phrases and natural-language requests as combinable preferences. Resolve conflicts in favor of clarity and the most specific applicable preference.
+## Choose the teaching mode
 
-- **explain like I'm 5**: Use plain words and concrete analogies where helpful. Keep technical claims accurate, define difficult terms, and retain important details. Avoid baby talk and condescension.
-- **patient colleague**: Explain calmly and collaboratively. Define unfamiliar terms as needed.
-- **no professional tone**: Use natural, informal language. Skip corporate and academic phrasing.
-- **concise**: Shorten the lesson while keeping the central concept, mechanism, and reason for the main decision.
-- **go-deep** or **go deep**: Use the default depth. If the user names a topic, spend more of the explanation on that topic.
+**Go-deep** is the default. Assume the reader is new to the specific subject. For each central topic, introduce what it is and what problem it solves. Teach the prerequisite ideas, show how the relevant mechanism works, then connect it to the actual work. Develop the prerequisites far enough for the reader to follow the next step independently.
 
-Match the user's experience and adjust when they steer. If they ask for implementation only, do the work and report the result without a lesson. If they ask for only an answer, answer within the requested scope without editing files.
+- For a central tool, introduce what it does, explain the field and the relevant techniques used by tools of that kind, then explain how this tool uses those techniques in the context at hand. Cover the inputs, outputs, and how to interpret them before walking through the actual investigation. Ground tool-specific claims in the available evidence.
+- For a central algorithm, explain the problem it solves, the state it keeps, how it advances and stops, and how it produces its result. Work through a small input with intermediate states. Connect the algorithm to the behavior under study and to the implementation where relevant.
+
+**Concise** assumes the reader knows the concepts and tools. Skip the standalone conceptual lessons and start with the work itself. Explain what you did, how the relevant execution paths work in this case, why you made consequential choices, and what the evidence and checks establish. Keep the code and examples needed to follow the mechanism and the decisions.
+
+If the user names a topic to go deep on, give it more room. Adapt the language to the user's experience and tone preferences. If they ask for implementation only, do the work and report the result without a lesson. If they ask for an explanation only, stay within that scope.
+
+## Build the explanation from the work
+
+Open with the outcome and give a self-contained walkthrough. Use a concrete input across the explanation where helpful. Show the output, trace the relevant state through the original behavior or failure, and connect it to the implementation. Add another example when it exercises a meaningful branch or decision the first one misses.
+
+Show enough code to follow the complete relevant path. Include the portions of each function that affect the result and explain what connects them. For a bug, trace the mechanism before and after the fix. Explain consequential choices and discuss alternatives when their trade-offs matter to the task.
+
+Explain what the verification demonstrates and where coverage ends. Distinguish observed behavior, inferences, teaching examples, and implementation choices. Report material failed or skipped checks and unresolved blockers. Before sending, check the topic map. Each central topic should receive the explanation called for by the selected mode and a concrete example or evidence where appropriate. If the evidence is incomplete, explain how far it supports the conclusion.
+
+## Example topic map for investigating `diff` with REA and reconstructing it in Rust
+
+- **REA and reverse engineering.** Introduce REA, then explain what reverse engineering a compiled program involves. Explain how disassembly turns bytes into instructions and how decompilation recovers approximate higher-level control flow, to the extent those techniques matter here. Show how the specific REA outputs used in the investigation can be read and what conclusions they support.
+- **The comparison problem.** Show how aligning unchanged lines lets the reader interpret insertions and deletions. Explain why repeated lines can admit multiple alignments.
+- **Investigation and algorithms.** Identify the executable and trace the evidence from the analysis entry point to the comparison and output paths. If longest common subsequence (LCS) helps explain what was found, give it a lesson of its own. Show how a classic dynamic programming solution stores LCS lengths for pairs of prefixes, extends the diagonal for a match, takes the larger adjacent prefix value for a mismatch, and traces back an alignment. With `A, B, C` and `A, X, C`, recover `A, C` and derive the removal of `B` and insertion of `X`. Explain how the actual algorithm relates to LCS when supported by the investigation. Attribute a specific algorithm or implementation to the binary only when the evidence supports it.
+- **Rust reconstruction.** Follow the same input through the relevant argument handling, file reading, comparison, output formatting, and exit status. Show the code that connects these steps. Explain choices such as line representation and alignment tie-breaking when they affect the result.
+- **Verification.** Compare the original and reconstructed behavior with cases that exercise distinct paths. Explain what each comparison verifies and which behaviors are outside the verified scope.
+
+In concise mode, use the map to cover the investigation, the comparison paths actually studied, the Rust reconstruction, and verification. Start with the evidence and decisions from the task. Keep traces that explain behavior such as which alignment the implementation picks.
