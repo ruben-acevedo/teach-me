@@ -1,6 +1,6 @@
 # teach-me
 
-A Codex skill for learning while Codex implements, debugs, refactors, or verifies code in your repository. Codex introduces the concept behind a meaningful step, carries out the work, and explains what changed and how it checked the result.
+A Codex skill for learning while Codex implements, debugs, refactors, or verifies code in your repository. The default is `go-deep`. Codex explains the underlying concept, traces how the relevant code works, and explains why it chose that approach and what the checks demonstrated.
 
 ## Requirements
 
@@ -41,9 +41,9 @@ Open your target project in Codex, type `$teach-me` in the prompt, and add the t
 | `patient colleague` | Calm, collaborative explanations with definitions where needed. |
 | `no professional tone` | Informal, natural language without corporate or academic phrasing. |
 | `concise` | Just enough detail to follow the work. |
-| `go deep` | Greater detail on concepts, alternatives, and practical consequences. |
+| `go-deep` or `go deep` | The default. Concrete walkthroughs, decision rationale, relevant trade-offs, and what verification demonstrates. |
 
-These are prompt preferences. Combine them or describe your own in natural language. The default is concise and patient. When preferences conflict, Codex should favor clarity and follow the more specific preference.
+These are prompt preferences. Combine them or describe your own in natural language. When preferences conflict, Codex should favor clarity and follow the more specific preference.
 
 ```text
 $teach-me Fix CSV import so blank rows are skipped. Explain like I'm 5 and keep it concise. I'm learning Python and already know programming logic.
@@ -51,7 +51,7 @@ $teach-me Fix the stale data bug in the cache. Go deep on invalidation and its t
 $teach-me Add a test for empty input. I want to understand the concepts without much theory.
 ```
 
-In the CSV example, after finding the real parsing loop, an update could say “I'll check whether each row is empty before reading its columns. Checking first keeps the importer from trying to read a cell that isn't there.” After editing, Codex should point to the changed code, explain the decision, and report the checks it actually ran. An implementation-only request skips the teaching, and an answer-only request stays within the requested scope.
+Suppose the CSV parser yields `[]` for an empty line and the importer immediately reads `row[0]`. The explanation would show how that lookup raises an index error and how checking for an empty row before the lookup prevents it. It would also explain why the distinction matters between an empty line and `,,`, which yields three empty fields and can still be subject to validation. After editing, Codex should connect that explanation to the real parsing loop and report which cases it verified. An implementation-only request skips the teaching, and an answer-only request stays within the requested scope.
 
 ## Limitations
 
