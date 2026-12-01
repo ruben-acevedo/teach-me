@@ -1,6 +1,6 @@
 # teach-me
 
-A Codex skill for learning while Codex implements, debugs, refactors, or verifies code in your repository. The default is `go-deep`. Codex explains the underlying concept, traces how the relevant code works, and explains why it chose that approach and what the checks demonstrated.
+A Codex skill for learning from implementations, investigations, debugging, refactors, and verification in your repository. Codex gives the entire lesson in the final answer and keeps progress updates operational. The default is `go-deep`.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ Open your target project in Codex, type `$teach-me` in the prompt, and add the t
 | `patient colleague` | Calm, collaborative explanations with definitions where needed. |
 | `no professional tone` | Informal, natural language without corporate or academic phrasing. |
 | `concise` | Just enough detail to follow the work. |
-| `go-deep` or `go deep` | The default. Concrete walkthroughs, decision rationale, relevant trade-offs, and what verification demonstrates. |
+| `go-deep` or `go deep` | The default. A complete walkthrough of the underlying concepts, tool internals, relevant algorithms, code, design decisions, and what verification demonstrates. |
 
 These are prompt preferences. Combine them or describe your own in natural language. When preferences conflict, Codex should favor clarity and follow the more specific preference.
 
@@ -59,7 +59,7 @@ The skill guides Codex through instructions. The client, available tools, reposi
 
 ## Contribute
 
-When the repository is published, open an issue or pull request with a sample prompt, what happened, and what you expected. Keep instructions framework-neutral and focused. When changing the workflow, try a small repository edit with both a concise and a detailed prompt. Check that teaching accompanies actual edits and that the final report matches the checks run.
+When the repository is published, open an issue or pull request with a sample prompt, what happened, and what you expected. Keep instructions framework-neutral and focused. When changing the workflow, try a small repository edit with both a concise and a detailed prompt. Check that all teaching appears in the final answer and that the lesson refers to the actual edits and checks.
 
 ## License
 
