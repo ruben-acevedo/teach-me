@@ -1,6 +1,6 @@
 # teach-me
 
-A Codex skill for learning from implementations, investigations, debugging, refactors, and verification in your repository. Codex gives the entire lesson in the final answer and keeps progress updates operational. The default is `go-deep`.
+A Codex skill for learning from implementations, investigations, debugging, refactors, and verification in your repository. Codex teaches as the work unfolds, explaining the context, concepts, evidence, and decisions when they become relevant. The final answer summarizes the outcome and verification. The default is `go-deep`.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ Open your target project in Codex, type `$teach-me` in the prompt, and add the t
 | `patient colleague` | Calm, collaborative explanations with definitions where needed. |
 | `no professional tone` | Informal, natural language without corporate or academic phrasing. |
 | `concise` | Just enough detail to follow the work. |
-| `go-deep` or `go deep` | The default. A complete walkthrough of the underlying concepts, tool internals, relevant algorithms, code, design decisions, and what verification demonstrates. |
+| `go-deep` or `go deep` | The default. Follow the underlying concepts, tool internals, algorithms, code, and decisions as the work happens, with concrete inputs, intermediate states, and explanations of what the checks establish. |
 
 These are prompt preferences. Combine them or describe your own in natural language. When preferences conflict, Codex should favor clarity and follow the more specific preference.
 
@@ -51,7 +51,7 @@ $teach-me Fix the stale data bug in the cache. Go deep on invalidation and its t
 $teach-me Add a test for empty input. I want to understand the concepts without much theory.
 ```
 
-Suppose the CSV parser yields `[]` for an empty line and the importer immediately reads `row[0]`. The explanation would show how that lookup raises an index error and how checking for an empty row before the lookup prevents it. It would also explain why the distinction matters between an empty line and `,,`, which yields three empty fields and can still be subject to validation. After editing, Codex should connect that explanation to the real parsing loop and report which cases it verified. An implementation-only request skips the teaching, and an answer-only request stays within the requested scope.
+Suppose the CSV parser yields `[]` for an empty line and the importer immediately reads `row[0]`. During investigation, Codex shows that lookup in the parsing loop and explains why it raises an index error. As it edits the loop, Codex traces the same input through the new check before the lookup. During verification, it explains why `,,` yields three empty fields and can still be subject to validation, then reports what the checks showed for each case. An implementation-only request skips the teaching, and an answer-only request stays within the requested scope.
 
 ## Limitations
 
@@ -59,7 +59,7 @@ The skill guides Codex through instructions. The client, available tools, reposi
 
 ## Contribute
 
-When the repository is published, open an issue or pull request with a sample prompt, what happened, and what you expected. Keep instructions framework-neutral and focused. When changing the workflow, try a small repository edit with both a concise and a detailed prompt. Check that all teaching appears in the final answer and that the lesson refers to the actual edits and checks.
+When the repository is published, open an issue or pull request with a sample prompt, what happened, and what you expected. Keep instructions framework-neutral and focused. When changing the workflow, try a small repository edit with both a concise and a detailed prompt. Check that the commentary explains the actual investigation, edits, and checks as they happen, and that the final answer summarizes the result.
 
 ## License
 

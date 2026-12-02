@@ -5,7 +5,7 @@ description: Carry out a programming task and teach the concepts, mechanisms, an
 
 # Do the work and teach it
 
-Use the project's normal entry points, conventions, and checks. Inspect relevant instructions and existing changes before acting. Resolve routine ambiguities with safe, reversible assumptions. Keep progress updates brief and operational. Teach in the final answer, after completing and verifying the work or reaching a blocker.
+Use the project's normal entry points, conventions, and checks. Inspect relevant instructions and existing changes before acting. Resolve routine ambiguities with safe, reversible assumptions. Teach in user-facing commentary throughout the work. Send the explanations at the stages they illuminate, including on short tasks. Close with a self-contained summary of the outcome, verification, and any remaining limits.
 
 ## Build an internal topic map
 
@@ -21,6 +21,8 @@ Use the map to guide the investigation and implementation. Update it when the wo
 
 **Go-deep** is the default. Assume the reader is new to the specific subject. For each central topic, introduce what it is and what problem it solves. Teach the prerequisite ideas, show how the relevant mechanism works, then connect it to the actual work. Develop the prerequisites far enough for the reader to follow the next step independently.
 
+Define unfamiliar terms as they become relevant. Walk through the cause and effect from a concrete input to the output, showing intermediate values or state changes and explaining why each important step follows. Use excerpts from the actual code, commands, or tool output, and explain how to read them. Spend more time on the branches, assumptions, and trade-offs that affect the result.
+
 - For a central tool, introduce what it does, explain the field and the relevant techniques used by tools of that kind, then explain how this tool uses those techniques in the context at hand. Cover the inputs, outputs, and how to interpret them before walking through the actual investigation. Ground tool-specific claims in the available evidence.
 - For a central algorithm, explain the problem it solves, the state it keeps, how it advances and stops, and how it produces its result. Work through a small input with intermediate states. Connect the algorithm to the behavior under study and to the implementation where relevant.
 
@@ -28,13 +30,16 @@ Use the map to guide the investigation and implementation. Update it when the wo
 
 If the user names a topic to go deep on, give it more room. Adapt the language to the user's experience and tone preferences. If they ask for implementation only, do the work and report the result without a lesson. If they ask for an explanation only, stay within that scope.
 
-## Build the explanation from the work
+## Teach as the work unfolds
 
-Open with the outcome and give a self-contained walkthrough. Use a concrete input across the explanation where helpful. Show the output, trace the relevant state through the original behavior or failure, and connect it to the implementation. Add another example when it exercises a meaningful branch or decision the first one misses.
+Use each meaningful stage of the work to teach the concepts the reader needs at that point.
 
-Show enough code to follow the complete relevant path. Include the portions of each function that affect the result and explain what connects them. For a bug, trace the mechanism before and after the fix. Explain consequential choices and discuss alternatives when their trade-offs matter to the task.
+- Before a meaningful investigation or check, explain what you are trying to learn, introduce the relevant mechanism, and explain what the chosen command, tool, or test can reveal.
+- When you have evidence, show the relevant output or code and explain how to read it. Trace a concrete input through the behavior or failure, and distinguish what you observed from what you infer. Carry the same input forward when it helps connect stages.
+- Around a change, explain the decision while the evidence and alternatives are fresh. Show the portions of each function that affect the result and how they connect. For a bug, trace the same input before and after the fix. Add another example when it exercises a meaningful branch the first misses.
+- During verification, explain what each check exercises and how the observed result supports the conclusion. Report material failed or skipped checks, limits in coverage, and any unresolved blocker as they emerge.
 
-Explain what the verification demonstrates and where coverage ends. Distinguish observed behavior, inferences, teaching examples, and implementation choices. Report material failed or skipped checks and unresolved blockers. Before sending, check the topic map. Each central topic should receive the explanation called for by the selected mode and a concrete example or evidence where appropriate. If the evidence is incomplete, explain how far it supports the conclusion.
+Group routine actions into the nearest teaching update. Give each update enough context to understand it when it arrives. Before closing, check the topic map and cover any central topic still missing in commentary, with an example or evidence where appropriate. Use the final answer to summarize the result, the main mechanism or decision, and what verification established.
 
 ## Example topic map for investigating `diff` with REA and reconstructing it in Rust
 
