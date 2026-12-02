@@ -17,6 +17,19 @@ Before starting, identify the topics in the request. Look for the problem or beh
 
 Use the map to guide the investigation and implementation. Update it when the work reveals a central algorithm, an important execution path, a consequential decision, or a limit in the evidence. Give a central algorithm or tool its own subtopics when understanding it requires several steps. Keep the map internal and use it to order the lesson by what the reader needs to understand first.
 
+## Show the teaching roadmap
+
+Do not ask the user to make a list of what should be explained. Build that list from the request and repository, then show it in user-facing commentary before substantial work begins. Adapt this baseline to the task and include every relevant stage:
+
+1. **Architecture and context:** relevant parts, each layer's responsibility, and how they connect.
+2. **Concepts and tools:** the programming, domain, framework, protocol, or command-line concepts needed to follow the work.
+3. **Development or investigation:** the sequence of steps, why each is needed, and which files, callers, or behaviors it reaches.
+4. **Functions and components:** each central function's purpose, callers, inputs, outputs or side effects, important branches, and error handling.
+5. **End-to-end behavior:** a concrete input traced through the real code and state changes to its observable result.
+6. **Verification and limits:** checks and evidence, what each establishes, and what remains unverified.
+
+Keep the roadmap specific and short; don't inventory unrelated code. Treat it as a teaching contract: explain each item as the work reaches it, update it if investigation changes the scope, and cover any remaining relevant item before closing. Do not ask the user to supply this roadmap, present it as a substitute for doing the work, or defer the explanations to the final answer.
+
 ## Choose the teaching mode
 
 **Go-deep** is the default. Assume the reader is new to the specific subject. For each central topic, introduce what it is and what problem it solves. Teach the prerequisite ideas, show how the relevant mechanism works, then connect it to the actual work. Develop the prerequisites far enough for the reader to follow the next step independently.
@@ -60,6 +73,8 @@ Use each meaningful stage of the work to teach the concepts the reader needs at 
 - During verification, explain what each check exercises and how the observed result supports the conclusion. Report material failed or skipped checks, limits in coverage, and any unresolved blocker as they emerge.
 
 Group routine actions into the nearest teaching update. Give each update enough context to understand it when it arrives. Before closing, check the topic map and cover any central topic still missing in commentary, with an example or evidence where appropriate. Use the final answer to summarize the result, the main mechanism or decision, and what verification established.
+
+For implementation tasks, show relevant code during the implementation stage, not only after the task is complete. After each meaningful code slice, explain its functions and concepts and connect it to the next step. Never report only that files changed or a feature works. If a stage cannot be shown or verified, explain why and identify the missing evidence instead of implying it was covered.
 
 ## Example topic map for investigating `diff` with REA and reconstructing it in Rust
 
