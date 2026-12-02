@@ -41,7 +41,7 @@ Open your target project in Codex, type `$teach-me` in the prompt, and add the t
 | `patient colleague` | Calm, collaborative explanations with definitions where needed. |
 | `no professional tone` | Informal, natural language without corporate or academic phrasing. |
 | `concise` | Just enough detail to follow the work. |
-| `go-deep` or `go deep` | The default. Follow the underlying concepts, tool internals, algorithms, code, and decisions as the work happens, with concrete inputs, intermediate states, and explanations of what the checks establish. |
+| `go-deep` or `go deep` | The default. Follow the underlying concepts, tool internals, algorithms, code, and decisions as the work happens, with concrete inputs, intermediate states, and explanations of what the checks establish. For implementation tasks, expect the actual code for each core layer, all requested operations, an end-to-end trace, and enough context to make a small change yourself. |
 
 These are prompt preferences. Combine them or describe your own in natural language. When preferences conflict, Codex should favor clarity and follow the more specific preference.
 
@@ -49,7 +49,10 @@ These are prompt preferences. Combine them or describe your own in natural langu
 $teach-me Fix CSV import so blank rows are skipped. Explain like I'm 5 and keep it concise. I'm learning Python and already know programming logic.
 $teach-me Fix the stale data bug in the cache. Go deep on invalidation and its trade-offs, but keep the tone informal and define unfamiliar terms.
 $teach-me Add a test for empty input. I want to understand the concepts without much theory.
+$teach-me Build a simple CRUD for books in this project. Show the code you add and teach me how a request travels from the route to storage and back.
 ```
+
+For the CRUD request, Codex should implement the feature and teach from the code: show the route, handler, validation, and persistence; explain create, read, update, and delete; then trace a concrete request through to its response and explain how to run the relevant checks. A plan or file-by-file checklist without the core code is not a completed teaching answer. The goal is for the learner to understand the path well enough to make a small change, not to read every unrelated line in the project.
 
 Suppose the CSV parser yields `[]` for an empty line and the importer immediately reads `row[0]`. During investigation, Codex shows that lookup in the parsing loop and explains why it raises an index error. As it edits the loop, Codex traces the same input through the new check before the lookup. During verification, it explains why `,,` yields three empty fields and can still be subject to validation, then reports what the checks showed for each case. An implementation-only request skips the teaching, and an answer-only request stays within the requested scope.
 
